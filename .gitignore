@@ -1,0 +1,36 @@
+# Swift Package Manager / 本地构建产物
+/.build/
+/build/
+/.swiftpm/
+/DerivedData/
+*.dSYM/
+*.xcresult/
+*.profraw
+*.profdata
+
+# Xcode 个人设置（共享工程与 Scheme 仍可提交）
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+
+# macOS 元数据
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# 编辑器临时文件与本地日志
+*.swp
+*.swo
+*~
+/logs/
+*.log
+
+# 本地环境变量（保留示例文件）
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# 保留 Package.resolved、源码、脚本、文档和 Resources/ 图标资源。
