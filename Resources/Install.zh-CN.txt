@@ -1,0 +1,35 @@
+Lumen 0.1.0 · macOS 开发预览版
+
+系统要求：macOS 14 或更高版本。
+universal 通用下载包同时包含 Apple Silicon 和 Intel 架构。
+接收者不需要安装 Xcode、Swift 或任何其他开发工具。
+
+安装
+1. 打开 DMG，将 Lumen.app 拖到 Applications（应用程序）。
+   如果下载 ZIP，解压后把 Lumen.app 拖到“应用程序”。
+2. 从“应用程序”打开 Lumen。
+3. 若系统提示无法验证开发者：先尝试打开一次，再到“系统设置 → 隐私与安全性”，
+   找到 Lumen 的拦截提示，点击“仍要打开”并按系统提示确认。
+   仅在确认下载来自 https://github.com/wscymdb/Lumen/releases 时操作。
+
+当前安装包只有临时签名，尚无 Apple Developer ID 签名和 Apple 公证。
+临时签名不代表 Apple 对开发者身份的验证。受管理设备可能禁止运行此类应用。
+Apple 说明：https://support.apple.com/102445
+
+首次使用
+1. 为每块屏幕选择图片或纯色，编辑可见区域；可拖动四角缩放或选择整个屏幕。
+2. 先点击“测试解锁方式”，确认能完成系统登录密码或 Touch ID 验证。
+3. 点击“锁定所有屏幕”。点击屏幕显示解锁入口，验证身份后恢复操作。
+4. 开启“保持电脑运行”可防止闲置睡眠；显示器息屏与电脑睡眠是两个不同状态。
+
+版本限制
+- Lumen 是应用层遮罩，不能替代 macOS 系统锁屏；崩溃或外部终止后遮罩可能消失。
+- 开发预览版保留 Command-Option-Escape 强制退出作为故障恢复手段。
+- 已构建两种 CPU 架构，Intel 硬件与其他 macOS 版本仍需实机验证。
+- “定时后允许系统息屏”不保证立即关闭显示器；合盖、手动睡眠或断电仍可能中断任务。
+- 多显示器、Spaces、全屏应用与输入拦截仍需在目标机器上验收。
+
+升级前先退出旧版本，再替换 App。选区和图片配置位于：
+~/Library/Application Support/Lumen/
+
+问题反馈：https://github.com/wscymdb/Lumen/issues

@@ -4,6 +4,14 @@
 
 当前为开发预览版。应用层遮罩不替代系统锁屏；外部终止或崩溃后可能露出桌面。保留 macOS 强制退出作为开发期故障恢复手段。
 
+## 下载安装
+
+前往 [GitHub Releases](https://github.com/wscymdb/Lumen/releases)，下载 `.dmg`，打开后将 Lumen 拖到 Applications。也可以下载 `.zip`，解压后将 App 放入“应用程序”。下载使用无需安装 Xcode 或 Swift。
+
+通用版本支持 macOS 14+，包含 Apple Silicon 和 Intel 架构；Intel 硬件仍需实机验证。
+
+当前安装包使用临时签名，尚未做 Developer ID 签名或 Apple 公证。如果系统拦截，先尝试打开一次，再到“系统设置 → 隐私与安全性”中点击 Lumen 的“仍要打开”，按系统提示确认。仅在确认来源可信时操作。[Apple 官方说明](https://support.apple.com/102445)
+
 ## 本地环境
 
 - macOS 14 或更高版本；当前构建环境为 Apple Silicon、macOS 26.4、Swift 6.3。
@@ -23,6 +31,16 @@ open build/Lumen.app
 生成的 `build/Lumen.app` 采用本机临时签名，无需付费开发者账号。它不是经过公证的外部分发版本。不要直接运行 `.build` 里的裸可执行文件测试系统验证；使用具有稳定 bundle 身份的 App 包。
 
 发布配置构建：`bash scripts/build-app.sh release`。
+
+## 打包发布
+
+```sh
+bash scripts/package-release.sh
+```
+
+默认构建 arm64 + x86_64 通用版本，在 `build/releases/v0.1.0/` 生成 DMG、ZIP 和 SHA-256 校验文件。也可传入 `arm64` 或 `x86_64` 单独打包。DMG 内含应用、Applications 快捷方式和安装说明。
+
+版本号来自 `Resources/Info.plist`。Release 文案见 [v0.1.0 发布说明](docs/releases/v0.1.0.md)。发布前运行 `bash scripts/check.sh`，并确认目标机器上的系统验证与多屏交互。
 
 ## 使用
 
